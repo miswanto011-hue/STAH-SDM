@@ -1,0 +1,6 @@
+{
+  "name": "SIAKAD & LMS STAH Shantika Dharma Malang",
+  "description": "Sistem Informasi Akademik terintegrasi Learning Management System untuk STAH Shantika Dharma Malang (Prodi Pendidikan Agama Hindu dan Prodi Agama dan Kebudayaan) dengan login multi-peran, KRS online, presensi QR code, rekap nilai, dan forum diskusi.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

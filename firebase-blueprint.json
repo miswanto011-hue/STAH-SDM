@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Marker document granting admin privileges to a UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public campus identity profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "displayCode": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["admin", "manajemen", "dosen", "mahasiswa"] },
+        "prodiId": { "type": "string", "enum": ["PAH", "ADK", "ALL"] },
+        "semester": { "type": "number" },
+        "status": { "type": "string", "enum": ["aktif", "cuti", "nonaktif"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "displayCode", "role", "prodiId", "semester", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document accessible strictly by owner or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "address": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "Prodi": {
+      "title": "Prodi",
+      "description": "Program Studi STAH Shantika Dharma Malang.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["PAH", "ADK"] },
+        "code": { "type": "string", "maxLength": 16 },
+        "name": { "type": "string", "maxLength": 120 },
+        "degree": { "type": "string", "maxLength": 24 },
+        "accreditation": { "type": "string", "maxLength": 40 },
+        "headName": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "totalSksRequired": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "degree", "accreditation", "headName", "description", "totalSksRequired", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Mata kuliah dan ruang kelas LMS terintegrasi.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 24 },
+        "name": { "type": "string", "maxLength": 140 },
+        "prodiId": { "type": "string", "enum": ["PAH", "ADK"] },
+        "semester": { "type": "number" },
+        "sks": { "type": "number" },
+        "dosenId": { "type": "string", "maxLength": 128 },
+        "dosenName": { "type": "string", "maxLength": 120 },
+        "scheduleDay": { "type": "string", "maxLength": 20 },
+        "scheduleTime": { "type": "string", "maxLength": 40 },
+        "room": { "type": "string", "maxLength": 60 },
+        "capacity": { "type": "number" },
+        "enrolledCount": { "type": "number" },
+        "academicYear": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "prodiId", "semester", "sks", "dosenId", "dosenName", "scheduleDay", "scheduleTime", "room", "capacity", "enrolledCount", "academicYear", "description", "isActive", "createdAt", "updatedAt"]
+    },
+    "CourseModule": {
+      "title": "CourseModule",
+      "description": "Materi pembelajaran, tugas, dan sumber belajar LMS dalam mata kuliah.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekNumber": { "type": "number" },
+        "title": { "type": "string", "maxLength": 180 },
+        "type": { "type": "string", "enum": ["materi", "tugas", "kuis", "video"] },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 6000 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "weekNumber", "title", "type", "summary", "content", "resourceUrl", "dueDate", "authorId", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Pengumpulan tugas mahasiswa pada modul LMS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "moduleId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentNim": { "type": "string", "maxLength": 40 },
+        "answerText": { "type": "string", "maxLength": 4000 },
+        "linkUrl": { "type": "string", "maxLength": 500 },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "moduleId", "studentId", "studentName", "studentNim", "answerText", "linkUrl", "score", "feedback", "status", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "KRS Online mahasiswa untuk setiap mata kuliah.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentNim": { "type": "string", "maxLength": 40 },
+        "prodiId": { "type": "string", "enum": ["PAH", "ADK"] },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "maxLength": 24 },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "sks": { "type": "number" },
+        "semester": { "type": "number" },
+        "academicYear": { "type": "string", "maxLength": 40 },
+        "dosenId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "diajukan", "disetujui", "ditolak"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "studentNim", "prodiId", "courseId", "courseCode", "courseName", "sks", "semester", "academicYear", "dosenId", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Sesi presensi berbasis QR Code untuk perkuliahan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "maxLength": 24 },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "dosenId": { "type": "string", "maxLength": 128 },
+        "dosenName": { "type": "string", "maxLength": 120 },
+        "meetingNumber": { "type": "number" },
+        "topic": { "type": "string", "maxLength": 200 },
+        "qrToken": { "type": "string", "maxLength": 64 },
+        "dateStr": { "type": "string", "maxLength": 24 },
+        "expiresAtMs": { "type": "number" },
+        "isOpen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "courseCode", "courseName", "dosenId", "dosenName", "meetingNumber", "topic", "qrToken", "dateStr", "expiresAtMs", "isOpen", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Rekam kehadiran mahasiswa dalam sesi QR Code.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentNim": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["hadir", "izin", "sakit", "alpha"] },
+        "method": { "type": "string", "enum": ["qr", "manual"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sessionId", "courseId", "studentId", "studentName", "studentNim", "status", "method", "createdAt"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Rekap nilai akhir mahasiswa untuk satu mata kuliah.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentNim": { "type": "string", "maxLength": 40 },
+        "prodiId": { "type": "string", "enum": ["PAH", "ADK"] },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "maxLength": 24 },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "sks": { "type": "number" },
+        "semester": { "type": "number" },
+        "academicYear": { "type": "string", "maxLength": 40 },
+        "dosenId": { "type": "string", "maxLength": 128 },
+        "attendanceScore": { "type": "number" },
+        "assignmentScore": { "type": "number" },
+        "utsScore": { "type": "number" },
+        "uasScore": { "type": "number" },
+        "finalScore": { "type": "number" },
+        "letterGrade": { "type": "string", "enum": ["A", "A-", "B+", "B", "B-", "C+", "C", "D", "E"] },
+        "gradePoint": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "studentNim", "prodiId", "courseId", "courseCode", "courseName", "sks", "semester", "academicYear", "dosenId", "attendanceScore", "assignmentScore", "utsScore", "uasScore", "finalScore", "letterGrade", "gradePoint", "createdAt", "updatedAt"]
+    },
+    "DiscussionThread": {
+      "title": "DiscussionThread",
+      "description": "Utas forum diskusi kelas dan akademik kampus.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseName": { "type": "string", "maxLength": 140 },
+        "prodiId": { "type": "string", "enum": ["PAH", "ADK", "ALL"] },
+        "title": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["diskusi", "tanya-jawab", "pengumuman", "refleksi-dharma"] },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "enum": ["admin", "manajemen", "dosen", "mahasiswa"] },
+        "replyCount": { "type": "number" },
+        "isPinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "courseName", "prodiId", "title", "body", "category", "authorId", "authorName", "authorRole", "replyCount", "isPinned", "createdAt", "updatedAt"]
+    },
+    "DiscussionReply": {
+      "title": "DiscussionReply",
+      "description": "Balasan pada utas forum diskusi.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "body": { "type": "string", "maxLength": 2000 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "enum": ["admin", "manajemen", "dosen", "mahasiswa"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadId", "body", "authorId", "authorName", "authorRole", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Pengumuman resmi akademik STAH Shantika Dharma Malang.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 2500 },
+        "targetRole": { "type": "string", "enum": ["ALL", "mahasiswa", "dosen", "manajemen"] },
+        "prodiId": { "type": "string", "enum": ["ALL", "PAH", "ADK"] },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "body", "targetRole", "prodiId", "authorId", "authorName", "createdAt", "updatedAt"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Penanda bahwa inisialisasi data contoh kampus telah dijalankan.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "AdminMarker", "description": "Admin UID markers" },
+    "/users/{uid}": { "schema": "UserProfile", "description": "Public campus user profiles" },
+    "/users/{uid}/private/{docId}": { "schema": "UserPrivateInfo", "description": "Owner/admin only PII" },
+    "/prodi/{prodiId}": { "schema": "Prodi", "description": "Program studi PAH and ADK" },
+    "/courses/{courseId}": { "schema": "Course", "description": "Mata kuliah and LMS classrooms" },
+    "/courses/{courseId}/modules/{moduleId}": { "schema": "CourseModule", "description": "LMS modules and assignments" },
+    "/courses/{courseId}/submissions/{submissionId}": { "schema": "Submission", "description": "Student assignment submissions" },
+    "/enrollments/{enrollmentId}": { "schema": "Enrollment", "description": "Online KRS enrollments" },
+    "/attendanceSessions/{sessionId}": { "schema": "AttendanceSession", "description": "QR attendance sessions" },
+    "/attendanceSessions/{sessionId}/records/{studentId}": { "schema": "AttendanceRecord", "description": "Attendance check-in records" },
+    "/grades/{gradeId}": { "schema": "Grade", "description": "Student course grades" },
+    "/discussions/{threadId}": { "schema": "DiscussionThread", "description": "Academic forum threads" },
+    "/discussions/{threadId}/replies/{replyId}": { "schema": "DiscussionReply", "description": "Forum replies" },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Official campus announcements" },
+    "/meta/{docId}": { "schema": "SeedMeta", "description": "Seed initialization marker" }
+  }
+}
